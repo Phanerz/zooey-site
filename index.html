@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zooey — Your AI Desktop Companion</title>
+  <meta name="description" content="Zooey is a tiny AI alien that lives on your desktop. Chat, study, convert files — no browser needed.">
+  <meta property="og:title" content="Zooey — Your AI Desktop Companion">
+  <meta property="og:description" content="A pixel-art AI alien that floats on your desktop. Homework, coding, writing — always one click away.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👽</text></svg>">
+</head>
+<body>
+
+  <!-- Interactive Desktop Background -->
+  <div id="desktop">
+    <div id="starfield"></div>
+
+    <div class="desktop-icons">
+      <div class="desktop-icon">
+        <div class="icon-img">📁</div>
+        <span>Documents</span>
+      </div>
+      <div class="desktop-icon">
+        <div class="icon-img">🌐</div>
+        <span>Browser</span>
+      </div>
+      <div class="desktop-icon">
+        <div class="icon-img">⬛</div>
+        <span>Terminal</span>
+      </div>
+      <div class="desktop-icon">
+        <div class="icon-img">📝</div>
+        <span>Notes</span>
+      </div>
+      <div class="desktop-icon">
+        <div class="icon-img">🎵</div>
+        <span>Music</span>
+      </div>
+    </div>
+
+    <div id="taskbar">
+      <div class="taskbar-left">
+        <div class="taskbar-icon">🪟</div>
+        <div class="taskbar-icon">🌐</div>
+        <div class="taskbar-icon">📁</div>
+        <div class="taskbar-icon">⬛</div>
+      </div>
+      <div class="taskbar-right">
+        <div class="taskbar-icon taskbar-zooey">👽</div>
+        <span id="taskbar-clock">12:00</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page Content -->
+  <div class="content">
+    <section class="section hero">
+      <h1>Meet Zooey</h1>
+      <p>Your AI companion that lives on your desktop. Always there, never in the way.</p>
+      <a href="https://github.com/phanuel-ai/zooey/releases" class="btn-download">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Download for Windows
+      </a>
+      <p class="subtext" style="margin-top:16px; font-size:13px; color:var(--text-muted);">macOS coming soon</p>
+    </section>
+
+    <section class="section">
+      <h2 class="features-title">What Zooey Can Do</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <span class="emoji">🛸</span>
+          <h3>Always There</h3>
+          <p>Floats on your screen. No browser needed. Click to chat anytime.</p>
+        </div>
+        <div class="feature-card">
+          <span class="emoji">🧠</span>
+          <h3>Multi-AI</h3>
+          <p>Qwen, DeepSeek, ChatGPT, Gemini, Claude — your choice.</p>
+        </div>
+        <div class="feature-card">
+          <span class="emoji">📁</span>
+          <h3>File Converter</h3>
+          <p>PDF, Word, Excel, PowerPoint, images — all on-device.</p>
+        </div>
+        <div class="feature-card">
+          <span class="emoji">🎓</span>
+          <h3>Study Modes</h3>
+          <p>Scholar, Code, Grammar, Maths — switch in one click.</p>
+        </div>
+        <div class="feature-card">
+          <span class="emoji">🔒</span>
+          <h3>Privacy First</h3>
+          <p>Your files never leave your computer. Zero cloud uploads.</p>
+        </div>
+        <div class="feature-card">
+          <span class="emoji">⚡</span>
+          <h3>Lightweight</h3>
+          <p>Under 100MB. No lag. No bloat. Just works.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta">
+      <h2>Get Zooey Now</h2>
+      <a href="https://github.com/phanuel-ai/zooey/releases" class="btn-download">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Download for Windows
+      </a>
+      <p class="subtext">macOS coming soon</p>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <span>Built by Phanuel</span>
+    <a href="https://github.com/phanuel-ai/zooey">GitHub</a>
+    <span>&copy; 2026 Zooey AI</span>
+  </footer>
+
+  <!-- Particle overlay canvas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Space background -->
+  <script src="background-canvas.js"></script>
+  <script>if (typeof BACKGROUND !== 'undefined') BACKGROUND.init();</script>
+
+  <!-- Desktop pixel-art icons -->
+  <script src="desktop-icons.js"></script>
+  <script>ICONS.applyIcons();</script>
+
+  <!-- Zooey scripts -->
+  <script src="zooey-sprite.js"></script>
+  <script src="zooey-physics.js"></script>
+  <script src="zooey-chat.js"></script>
+  <script>
+    (function main() {
+      const wrapper = document.createElement('div');
+      wrapper.id = 'zooey-wrapper';
+      wrapper.appendChild(SPRITE.canvas);
+      document.body.appendChild(wrapper);
+
+      // Starfield
+      const starfield = document.getElementById('starfield');
+      for (let i = 0; i < 25; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        const size = 1 + Math.random() * 2;
+        star.style.width = size + 'px';
+        star.style.height = size + 'px';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 4 + 's';
+        star.style.animationDuration = (3 + Math.random() * 3) + 's';
+        starfield.appendChild(star);
+      }
+
+      // Clock
+      function updateClock() {
+        const now = new Date();
+        const h = now.getHours().toString().padStart(2, '0');
+        const m = now.getMinutes().toString().padStart(2, '0');
+        document.getElementById('taskbar-clock').textContent = h + ':' + m;
+      }
+      updateClock();
+      setInterval(updateClock, 10000);
+
+      // Particle overlay
+      const pCanvas = document.getElementById('particle-canvas');
+      const pCtx = pCanvas.getContext('2d');
+      function resizeParticleCanvas() {
+        pCanvas.width = window.innerWidth;
+        pCanvas.height = window.innerHeight;
+      }
+      resizeParticleCanvas();
+      window.addEventListener('resize', resizeParticleCanvas);
+
+      // Init physics
+      PHYSICS.init();
+
+      // Click / double-click handling
+      let clickStart = 0;
+      let clickMoved = false;
+      let isDragging = false;
+      let clickTimer = null;
+
+      wrapper.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        clickStart = Date.now();
+        clickMoved = false;
+        isDragging = true;
+        PHYSICS.startDrag(e.clientX, e.clientY);
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (isDragging) {
+          clickMoved = true;
+          PHYSICS.moveDrag(e.clientX, e.clientY);
+        }
+      });
+      window.addEventListener('mouseup', () => {
+        if (isDragging) {
+          isDragging = false;
+          PHYSICS.endDrag();
+          const elapsed = Date.now() - clickStart;
+          if (!clickMoved && elapsed < 300) {
+            if (clickTimer) return;
+            clickTimer = setTimeout(() => {
+              clickTimer = null;
+              handleSingleClick();
+            }, 250);
+          }
+        }
+      });
+
+      wrapper.addEventListener('dblclick', (e) => {
+        e.preventDefault();
+        if (clickTimer) { clearTimeout(clickTimer); clickTimer = null; }
+        handleDoubleClick();
+      });
+
+      // Touch
+      wrapper.addEventListener('touchstart', (e) => {
+        const t = e.touches[0];
+        clickStart = Date.now();
+        clickMoved = false;
+        isDragging = true;
+        PHYSICS.startDrag(t.clientX, t.clientY);
+      }, { passive: true });
+      window.addEventListener('touchmove', (e) => {
+        if (isDragging) {
+          clickMoved = true;
+          const t = e.touches[0];
+          PHYSICS.moveDrag(t.clientX, t.clientY);
+        }
+      }, { passive: true });
+      window.addEventListener('touchend', () => {
+        if (isDragging) {
+          isDragging = false;
+          PHYSICS.endDrag();
+          const elapsed = Date.now() - clickStart;
+          if (!clickMoved && elapsed < 300) {
+            if (clickTimer) return;
+            clickTimer = setTimeout(() => {
+              clickTimer = null;
+              handleSingleClick();
+            }, 250);
+          }
+        }
+      });
+
+      function handleSingleClick() {
+        SPRITE.handleClick();
+        CHAT.toggle();
+      }
+
+      function handleDoubleClick() {
+        SPRITE.setFace('happy', 90);
+        SPRITE.spawnSparks(48, 44);
+        CHAT.showDoubleClickMessage();
+      }
+
+      // Physics at 30fps
+      setInterval(() => {
+        PHYSICS.physicsTick();
+      }, 33);
+
+      // Render at 60fps
+      function draw() {
+        const speed = PHYSICS.getSpeed();
+        SPRITE.draw(PHYSICS.mode, speed, false);
+
+        wrapper.style.left = PHYSICS.x + 'px';
+        wrapper.style.top = PHYSICS.y + 'px';
+        const squishTransform = SPRITE.squishY !== 1 ? ' scaleY(' + SPRITE.squishY + ')' : '';
+        wrapper.style.transform = 'rotate(' + PHYSICS.tilt + 'rad)' + squishTransform;
+
+        // Update chat + bubble position
+        CHAT.updatePosition(PHYSICS.x, PHYSICS.y);
+
+        // Check for ragdoll bounce sparks
+        const bounce = PHYSICS.consumeBounce();
+        if (bounce) {
+          SPRITE.spawnBurst(48, 44, 10, bounce.speed * 0.1);
+        }
+
+        // Draw particles
+        pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+        SPRITE.updateParticles(pCtx, PHYSICS.x, PHYSICS.y);
+
+        requestAnimationFrame(draw);
+      }
+      requestAnimationFrame(draw);
+    })();
+  </script>
+
+</body>
+</html>
